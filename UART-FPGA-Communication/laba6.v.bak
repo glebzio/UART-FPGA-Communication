@@ -1,0 +1,43 @@
+// Этот файл — просто обёртка для симуляции
+// Соединяем TX напрямую с RX (loopback)
+module laba6(
+    input  wire       clk,
+    input  wire       reset_n,
+    input  wire       start,       // начать передачу
+    input  wire [7:0] data_in,     // байт для отправки
+    output wire [7:0] data_out,    // принятый байт
+    output wire       tx_busy,     // передатчик занят
+    output wire       rx_valid,    // приёмник получил байт
+    output wire       tx_line      // сама линия TX (для просмотра)
+);
+
+wire uart_wire;  // провод между TX и RX (loopback)
+
+// Передатчик
+uart_tx #(
+    .CLK_FREQ  (50_000_000),
+    .BAUD_RATE (9600)
+) u_tx (
+    .clk     (clk),
+    .reset_n (reset_n),
+    .start   (start),
+    .data    (data_in),
+    .tx      (uart_wire),
+    .busy    (tx_busy)
+);
+
+// Приёмник — получает то что отправил передатчик
+uart_rx #(
+    .CLK_FREQ  (50_000_000),
+    .BAUD_RATE (9600)
+) u_rx (
+    .clk     (clk),
+    .reset_n (reset_n),
+    .rx      (uart_wire),
+    .data    (data_out),
+    .valid   (rx_valid)
+);
+
+assign tx_line = uart_wire;
+
+endmodule

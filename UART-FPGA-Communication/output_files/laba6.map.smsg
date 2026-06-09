@@ -1,0 +1,5 @@
+Info (10281): Verilog HDL Declaration information at uart_tx.v(8): object "start" differs only in case from object "START" in the same scope File: C:/Users/user/AppData/Local/quartus/laba6/uart_tx.v Line: 8
+Info (10281): Verilog HDL Declaration information at uart_tx.v(9): object "data" differs only in case from object "DATA" in the same scope File: C:/Users/user/AppData/Local/quartus/laba6/uart_tx.v Line: 9
+Info (10281): Verilog HDL Declaration information at uart_tx.v(19): object "PARITY" differs only in case from object "parity" in the same scope File: C:/Users/user/AppData/Local/quartus/laba6/uart_tx.v Line: 19
+Info (10281): Verilog HDL Declaration information at uart_rx.v(9): object "data" differs only in case from object "DATA" in the same scope File: C:/Users/user/AppData/Local/quartus/laba6/uart_rx.v Line: 9
+Info (10281): Verilog HDL Declaration information at uart_rx.v(20): object "PARITY" differs only in case from object "parity" in the same scope File: C:/Users/user/AppData/Local/quartus/laba6/uart_rx.v Line: 20
